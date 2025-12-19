@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Cinzel:wght@600&display=swap');
+
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #050505;
+    color: #f2f2f2;
+
+    /* IMPORTANTE: permitir scroll */
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* FONDO AURORA */
+#fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,215,0,0.18), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(0,180,216,0.20), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(0,255,170,0.16), transparent 50%),
+        linear-gradient(180deg, #050505, #0b0b0b);
+}
+
+/* CIELO */
+#cielo {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ESTRELLAS */
+.estrella {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(255,255,255,1);
+    opacity: 0.85;
+    animation: flotar linear infinite, titilar ease-in-out infinite;
+}
+
+/* LUNITAS */
+.luna {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #FFD700;
+    border-radius: 50%;
+    box-shadow: 0 0 18px rgba(255,215,0,1);
+    opacity: 0.9;
+    animation: lunaMover linear infinite;
+}
+
+/* ANIMACIONES */
+@keyframes flotar {
+    from { transform: translateY(110vh); }
+    to   { transform: translateY(-20vh); }
+}
+
+@keyframes titilar {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+@keyframes lunaMover {
+    from { transform: translateX(-20vw); }
+    to   { transform: translateX(120vw); }
+}
+
+/* CONTENEDOR */
+.contenedor {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    padding: 70px 30px;
+}
+
+/* CARTA */
+.carta {
+    width: min(900px, 95vw);
+    padding: 50px 60px;
+    border-radius: 18px;
+    background: rgba(15,15,15,0.95);
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.9),
+        0 0 0 1px rgba(255,215,0,0.35);
+    animation: aparecer 1.2s ease both;
+}
+
+/* ANIMACIÓN ENTRADA */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TEXTO */
+h1 {
+    font-family: 'Cinzel', serif;
+    text-align: center;
+    color: #FFD700;
+    font-size: 40px;
+    margin-bottom: 6px;
+}
+
+h2 {
+    text-align: center;
+    color: #d4af37;
+    font-weight: 400;
+    margin-bottom: 35px;
+}
+
+p {
+    line-height: 1.9;
+    font-size: 17px;
+    text-align: justify;
+}
+
+p strong {
+    color: #FFD700;
+}
+
+.firma {
+    margin-top: 40px;
+    text-align: right;
+    font-style: italic;
+}
+
+.firma strong {
+    display: block;
+    color: #FFD700;
+    font-style: normal;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .carta {
+        padding: 28px 22px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+}
+
+/* ESTRELLA FUGAZ */
+.fugaz {
+    position: absolute;
+    width: 160px;
+    height: 2px;
+    background: linear-gradient(90deg, white, rgba(255,255,255,0));
+    opacity: 0.9;
+    transform: rotate(-25deg);
+    pointer-events: none;
+    z-index: 1;
+}
+
